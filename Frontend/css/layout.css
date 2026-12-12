@@ -1,0 +1,186 @@
+/* ==========================================================================
+   HireReady AI - Responsive App Shell Layout
+   Purpose: Define the top navigation bar, responsive sidebar/drawer, main
+            content area, and responsive grid breakpoints.
+   ========================================================================== */
+
+/* --- Top Header / Navbar --- */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--navbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-lg);
+  background: rgba(7, 7, 17, 0.85);
+  border-bottom: 1px solid var(--border-subtle);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background: var(--gradient-neon);
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+  font-weight: 800;
+  box-shadow: var(--shadow-neon-purple);
+}
+
+/* --- Mobile Menu Toggle Button (Hidden on Desktop) --- */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: var(--space-sm);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.menu-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background-color: var(--text-primary);
+  border-radius: 2px;
+  transition: var(--transition-fast);
+}
+
+/* --- Main Workspace Wrapper (Sidebar + Content) --- */
+.app-shell {
+  display: flex;
+  min-height: calc(100vh - var(--navbar-height));
+}
+
+/* --- Sidebar Navigation --- */
+.app-sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border-subtle);
+  padding: var(--space-lg) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.nav-section-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  padding: 0 var(--space-md);
+  margin-bottom: var(--space-sm);
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem var(--space-md);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: rgba(139, 92, 246, 0.14);
+  color: var(--text-primary);
+  border: 1px solid rgba(139, 92, 246, 0.25);
+}
+
+.status-pill {
+  font-size: 0.7rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-full);
+  background: rgba(59, 130, 246, 0.16);
+  color: var(--neon-cyan);
+  border: 1px solid rgba(34, 211, 238, 0.25);
+}
+
+/* --- Main Content Container --- */
+.app-main {
+  flex: 1;
+  padding: var(--space-xl);
+  max-width: var(--container-max);
+  width: 100%;
+  margin: 0 auto;
+}
+
+.shell-hero {
+  padding: var(--space-xl);
+  margin-bottom: var(--space-xl);
+  border-left: 3px solid var(--neon-purple);
+}
+
+.shell-hero h1 {
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  margin-bottom: var(--space-sm);
+}
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-lg);
+}
+
+.module-placeholder {
+  padding: var(--space-lg);
+}
+
+.module-placeholder h3 {
+  margin-bottom: var(--space-xs);
+  font-size: 1.05rem;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Tablet & Mobile)
+   ========================================================================== */
+@media (max-width: 900px) {
+  .menu-toggle {
+    display: flex;
+  }
+
+  .app-sidebar {
+    position: fixed;
+    top: var(--navbar-height);
+    left: 0;
+    bottom: 0;
+    z-index: 90;
+    transform: translateX(-100%);
+    transition: transform var(--transition-base);
+  }
+
+  .app-sidebar.is-open {
+    transform: translateX(0);
+    box-shadow: 12px 0 32px rgba(0, 0, 0, 0.6);
+  }
+
+  .app-main {
+    padding: var(--space-lg) var(--space-md);
+  }
+}

@@ -1,0 +1,482 @@
+/* ==========================================================================
+   HireReady AI - Company Preparation Styles
+   Purpose: Styles for the Company Directory (search, filters, company cards)
+            and Company Preparation Detail View (7 sections + progress bars).
+   ========================================================================== */
+
+/* --- Directory Controls (Search + Filter Pills) --- */
+.prep-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+}
+
+.search-box {
+  position: relative;
+  flex: 1 1 280px;
+  max-width: 420px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 0.95rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.72rem 1rem 0.72rem 2.6rem;
+  border-radius: var(--radius-md);
+  background: rgba(3, 7, 18, 0.75);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 0.94rem;
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.search-input:focus {
+  border-color: var(--neon-purple);
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.18);
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.filter-pill {
+  padding: 0.55rem 1.05rem;
+  border-radius: var(--radius-full);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: rgba(3, 7, 18, 0.65);
+  border: 1px solid var(--border-subtle);
+  transition: all var(--transition-fast);
+}
+
+.filter-pill:hover {
+  color: var(--text-primary);
+  border-color: var(--neon-blue);
+}
+
+.filter-pill.active {
+  color: #ffffff;
+  background: var(--gradient-primary);
+  border-color: transparent;
+  box-shadow: var(--shadow-neon-purple);
+}
+
+.results-meta {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+/* --- Company Cards Grid --- */
+.companies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+  gap: 1.25rem;
+}
+
+.company-card {
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  cursor: pointer;
+}
+
+.company-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.company-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.company-logo-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
+  flex-shrink: 0;
+}
+
+.company-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.company-type-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.22rem 0.62rem;
+  border-radius: var(--radius-full);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: var(--neon-cyan);
+  white-space: nowrap;
+}
+
+.company-type-tag.is-product {
+  background: rgba(168, 85, 247, 0.15);
+  border-color: rgba(168, 85, 247, 0.35);
+  color: #e9d5ff;
+}
+
+.company-tagline {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.category-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.category-chip {
+  font-size: 0.75rem;
+  padding: 0.24rem 0.62rem;
+  border-radius: var(--radius-full);
+  background: rgba(3, 7, 18, 0.65);
+  border: 1px solid var(--border-subtle);
+  color: #cbd5e1;
+}
+
+.company-progress-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.company-progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.company-card .btn-start-prep {
+  margin-top: auto;
+  width: 100%;
+  padding: 0.72rem 1rem;
+  font-size: 0.9rem;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+/* ==========================================================================
+   COMPANY PREPARATION DETAIL VIEW
+   ========================================================================== */
+.is-hidden {
+  display: none !important;
+}
+
+.detail-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.58rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.back-btn:hover {
+  border-color: var(--neon-blue);
+  box-shadow: var(--shadow-neon-blue);
+}
+
+.detail-hero {
+  padding: 1.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  border-left: 3px solid var(--neon-purple);
+}
+
+.detail-hero-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.detail-logo {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  font-size: 1.3rem;
+}
+
+.detail-hero h2 {
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  font-weight: 800;
+}
+
+/* --- Category Progress Indicators (4 Categories) --- */
+.progress-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.cat-progress-card {
+  padding: 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.cat-progress-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.cat-progress-pct {
+  color: var(--neon-cyan);
+  font-weight: 700;
+}
+
+.cat-progress-count {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+/* --- Info Sections Grid (Overview, Eligibility, Selection Process) --- */
+.info-sections-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.selection-card {
+  grid-column: 1 / -1;
+}
+
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.info-list li {
+  position: relative;
+  padding-left: 1.25rem;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.info-list li::before {
+  content: '▹';
+  position: absolute;
+  left: 0;
+  color: var(--neon-cyan);
+  font-weight: 700;
+}
+
+.overview-meta {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.4rem;
+}
+
+.overview-meta-item {
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: rgba(3, 7, 18, 0.58);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.88rem;
+}
+
+.overview-meta-item strong {
+  color: var(--text-primary);
+}
+
+/* Selection Process Steps */
+.process-timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.process-step {
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(3, 7, 18, 0.62);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.process-round {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--neon-cyan);
+}
+
+.process-step h4 {
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.process-step p {
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+}
+
+/* --- Question Sections (Aptitude, Technical, DSA & Coding, Interview) --- */
+.question-sections {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.question-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.question-card {
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(3, 7, 18, 0.62);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  transition: border-color var(--transition-fast);
+}
+
+.question-card.is-completed {
+  border-color: rgba(34, 211, 238, 0.45);
+}
+
+.question-meta {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #c084fc;
+}
+
+.question-prompt {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.question-answer {
+  display: none;
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  background: rgba(15, 23, 42, 0.85);
+  border-left: 2px solid var(--neon-cyan);
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+
+.question-answer.is-open {
+  display: block;
+}
+
+.question-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.btn-xs {
+  padding: 0.36rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid var(--border-glass);
+  color: var(--text-secondary);
+  background: rgba(15, 23, 42, 0.75);
+  transition: all var(--transition-fast);
+}
+
+.btn-xs:hover {
+  color: var(--text-primary);
+  border-color: var(--neon-blue);
+}
+
+.btn-xs.is-done {
+  background: rgba(34, 211, 238, 0.14);
+  border-color: rgba(34, 211, 238, 0.45);
+  color: var(--neon-cyan);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .progress-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .question-sections,
+  .info-sections-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .progress-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .prep-controls {
+    padding: 1rem;
+  }
+
+  .search-box {
+    max-width: none;
+  }
+}

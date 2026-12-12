@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="HireReady AI Student Dashboard — Track your adaptive placement progress, goals, and activity." />
+  <title>Student Dashboard | HireReady AI</title>
+
+  <!-- Modern Professional Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Separate Modular CSS Files -->
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body class="dashboard-body">
+  <div class="dashboard-shell">
+    <!-- ===================================================================
+         1. SIDEBAR NAVIGATION
+         =================================================================== -->
+    <aside id="dashboardSidebar" class="sidebar" aria-label="Student Dashboard Navigation">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <a href="../index.html" class="brand-logo" aria-label="HireReady AI Landing Page">
+            <span class="brand-badge">HR</span>
+            <span>HireReady <span class="text-gradient">AI</span></span>
+          </a>
+
+          <button
+            id="sidebarCloseBtn"
+            class="sidebar-close-btn"
+            type="button"
+            aria-label="Close sidebar"
+          >
+            &times;
+          </button>
+        </div>
+
+        <nav aria-label="Preparation Modules">
+          <p class="sidebar-group-label">Preparation</p>
+          <ul class="sidebar-nav">
+            <li>
+              <a href="dashboard.html" class="sidebar-link active">
+                <span class="sidebar-icon" aria-hidden="true">&#9733;</span>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="company-prep.html" class="sidebar-link">
+                <span class="sidebar-icon" aria-hidden="true">&#127970;</span>
+                <span>Company Preparation</span>
+              </a>
+            </li>
+            <li>
+              <a href="aptitude.html" class="sidebar-link">
+                <span class="sidebar-icon" aria-hidden="true">&#9889;</span>
+                <span>Aptitude Practice</span>
+              </a>
+            </li>
+            <li>
+              <a href="technical-prep.html" class="sidebar-link">
+                <span class="sidebar-icon" aria-hidden="true">&#128187;</span>
+                <span>Technical Preparation</span>
+              </a>
+            </li>
+            <li>
+              <a href="dsa-coding.html" class="sidebar-link">
+                <span class="sidebar-icon" aria-hidden="true">&lt;/&gt;</span>
+                <span>DSA &amp; Coding</span>
+              </a>
+            </li>
+            <li>
+              <a href="mock-interview.html" class="sidebar-link">
+                <span class="sidebar-icon" aria-hidden="true">&#127897;</span>
+                <span>AI Mock Interview</span>
+              </a>
+            </li>
+            <li>
+              <button type="button" class="sidebar-link" data-module="Resume Analyzer">
+                <span class="sidebar-icon" aria-hidden="true">&#128196;</span>
+                <span>Resume Analyzer</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="sidebar-link" data-module="AI Tutor">
+                <span class="sidebar-icon" aria-hidden="true">&#10024;</span>
+                <span>AI Tutor</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <button type="button" class="sidebar-link" data-module="My Profile">
+          <span class="sidebar-icon" aria-hidden="true">&#128100;</span>
+          <span>My Profile</span>
+        </button>
+
+        <button id="logoutBtn" type="button" class="sidebar-link logout-link">
+          <span class="sidebar-icon" aria-hidden="true">&#10140;</span>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- ===================================================================
+         2. MAIN DASHBOARD WORKSPACE
+         =================================================================== -->
+    <div class="dashboard-main">
+      <!-- Dashboard Top Header -->
+      <header class="dashboard-header">
+        <div class="header-left">
+          <button
+            id="mobileMenuBtn"
+            class="mobile-menu-btn"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="dashboardSidebar"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <div class="welcome-block">
+            <h1>Welcome back, <span class="text-gradient">Student!</span></h1>
+            <p>Target Track: Software Development Engineer &bull; Adaptive Mode Active</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <!-- Notification Icon Button -->
+          <button
+            id="notifToggleBtn"
+            class="icon-btn"
+            type="button"
+            aria-label="Toggle notifications"
+            aria-expanded="false"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+            <span class="notif-dot" aria-hidden="true"></span>
+          </button>
+
+          <!-- Student Profile Icon Button -->
+          <button
+            id="profileChipBtn"
+            class="profile-chip"
+            type="button"
+            aria-label="Student profile"
+          >
+            <span class="profile-avatar" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </span>
+            <span class="profile-name">Student</span>
+          </button>
+
+          <!-- Notifications Popover -->
+          <div id="notifDropdown" class="glass-card notif-dropdown" role="region" aria-label="Notifications">
+            <div class="notif-header">
+              <span>Notifications</span>
+              <span class="text-gradient" style="font-size: 0.78rem;">3 New</span>
+            </div>
+            <div id="notifList" class="notif-list"></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard Body Content -->
+      <main class="dashboard-content">
+        <!-- ===============================================================
+             3. STATISTICS CARDS
+             =============================================================== -->
+        <section class="stats-grid" aria-label="Preparation Statistics">
+          <article class="glass-card stat-card">
+            <div class="stat-top">
+              <span class="stat-title">Overall Preparation Progress</span>
+              <span class="stat-icon" aria-hidden="true">&#128200;</span>
+            </div>
+            <div id="statProgressValue" class="stat-value text-gradient">72%</div>
+            <div class="mini-progress-track" aria-hidden="true">
+              <div id="statProgressBar" class="mini-progress-fill" style="width: 72%;"></div>
+            </div>
+            <span class="stat-sub">+6% from last week</span>
+          </article>
+
+          <article class="glass-card stat-card">
+            <div class="stat-top">
+              <span class="stat-title">Questions Solved</span>
+              <span class="stat-icon" aria-hidden="true">&#9989;</span>
+            </div>
+            <div id="statQuestionsValue" class="stat-value text-gradient">348</div>
+            <span class="stat-sub">Aptitude, Technical &amp; DSA</span>
+          </article>
+
+          <article class="glass-card stat-card">
+            <div class="stat-top">
+              <span class="stat-title">Mock Interviews Completed</span>
+              <span class="stat-icon" aria-hidden="true">&#127897;</span>
+            </div>
+            <div id="statMocksValue" class="stat-value text-gradient">12</div>
+            <span class="stat-sub">Avg. AI Score: 84 / 100</span>
+          </article>
+
+          <article class="glass-card stat-card">
+            <div class="stat-top">
+              <span class="stat-title">Current Streak</span>
+              <span class="stat-icon" aria-hidden="true">&#128293;</span>
+            </div>
+            <div id="statStreakValue" class="stat-value text-gradient">14 Days</div>
+            <span class="stat-sub">Personal best: 18 days</span>
+          </article>
+        </section>
+
+        <!-- ===============================================================
+             4. CHART.JS PROGRESS PANEL & CONTINUE LEARNING
+             =============================================================== -->
+        <section class="analytics-row" aria-label="Progress Analytics and Current Modules">
+          <!-- Preparation Progress Chart -->
+          <article class="glass-card panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Preparation Progress</h2>
+                <p class="panel-subtitle">Adaptive readiness score &amp; questions solved</p>
+              </div>
+
+              <div class="chart-controls" role="group" aria-label="Chart timeframe">
+                <button type="button" class="chart-toggle-btn active" data-range="weekly">Weekly</button>
+                <button type="button" class="chart-toggle-btn" data-range="monthly">Monthly</button>
+              </div>
+            </div>
+
+            <div class="chart-wrapper">
+              <canvas id="prepProgressChart" aria-label="Preparation progress chart"></canvas>
+              <div id="chartFallback" class="chart-fallback">
+                Chart preview unavailable offline. Connect to the internet to load Chart.js.
+              </div>
+            </div>
+          </article>
+
+          <!-- Continue Learning -->
+          <article class="glass-card panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Continue Learning</h2>
+                <p class="panel-subtitle">Pick up right where you left off</p>
+              </div>
+            </div>
+
+            <div id="continueLearningList" class="learning-list"></div>
+          </article>
+        </section>
+
+        <!-- ===============================================================
+             5. RECOMMENDED, PLACEMENT GOALS & RECENT ACTIVITY
+             =============================================================== -->
+        <section class="sections-grid" aria-label="Personalized Insights and Activity">
+          <!-- Recommended for You -->
+          <article class="glass-card panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Recommended for You</h2>
+                <p class="panel-subtitle">AI-curated next best actions</p>
+              </div>
+            </div>
+
+            <div id="recommendedList" class="recommend-list"></div>
+          </article>
+
+          <!-- Upcoming Placement Goals -->
+          <article class="glass-card panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Upcoming Placement Goals</h2>
+                <p class="panel-subtitle">Check off milestones as you progress</p>
+              </div>
+            </div>
+
+            <div id="goalsList" class="goals-list"></div>
+          </article>
+
+          <!-- Recent Activity -->
+          <article class="glass-card panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Recent Activity</h2>
+                <p class="panel-subtitle">Your latest practice &amp; interview logs</p>
+              </div>
+            </div>
+
+            <div id="activityList" class="activity-list"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="appToast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Chart.js CDN + Modular Dashboard Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../data/dashboard-data.js" defer></script>
+  <script src="../js/modules/dashboard.js" defer></script>
+</body>
+</html>

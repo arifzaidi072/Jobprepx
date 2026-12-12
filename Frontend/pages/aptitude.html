@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="HireReady AI Aptitude Practice — Timed drills across Quantitative Aptitude, Logical Reasoning, Verbal Ability, and Data Interpretation." />
+  <title>Aptitude Practice | HireReady AI</title>
+
+  <!-- Modern Professional Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Separate Modular CSS Files -->
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/aptitude.css" />
+</head>
+<body class="dashboard-body">
+  <div class="dashboard-shell">
+    <!-- ===================================================================
+         SIDEBAR NAVIGATION
+         =================================================================== -->
+    <aside id="dashboardSidebar" class="sidebar" aria-label="Student Navigation">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <a href="../index.html" class="brand-logo" aria-label="HireReady AI Landing Page">
+            <span class="brand-badge">HR</span>
+            <span>HireReady <span class="text-gradient">AI</span></span>
+          </a>
+
+          <button
+            id="sidebarCloseBtn"
+            class="sidebar-close-btn"
+            type="button"
+            aria-label="Close sidebar"
+          >
+            &times;
+          </button>
+        </div>
+
+        <nav aria-label="Preparation Modules">
+          <p class="sidebar-group-label">Preparation</p>
+          <ul class="sidebar-nav">
+            <li>
+              <a href="dashboard.html" class="sidebar-link">
+                <span class="sidebar-icon" aria-hidden="true">&#9733;</span>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="company-prep.html" class="sidebar-link">
+                <span class="sidebar-icon" aria-hidden="true">&#127970;</span>
+                <span>Company Preparation</span>
+              </a>
+            </li>
+            <li>
+              <a href="aptitude.html" class="sidebar-link active">
+                <span class="sidebar-icon" aria-hidden="true">&#9889;</span>
+                <span>Aptitude Practice</span>
+              </a>
+            </li>
+            <li>
+              <a href="technical-prep.html" class="sidebar-link">
+                <span class="sidebar-icon" aria-hidden="true">&#128187;</span>
+                <span>Technical Preparation</span>
+              </a>
+            </li>
+            <li>
+              <a href="dsa-coding.html" class="sidebar-link">
+                <span class="sidebar-icon" aria-hidden="true">&lt;/&gt;</span>
+                <span>DSA &amp; Coding</span>
+              </a>
+            </li>
+            <li>
+              <a href="mock-interview.html" class="sidebar-link">
+                <span class="sidebar-icon" aria-hidden="true">&#127897;</span>
+                <span>AI Mock Interview</span>
+              </a>
+            </li>
+            <li>
+              <button type="button" class="sidebar-link" data-module="Resume Analyzer">
+                <span class="sidebar-icon" aria-hidden="true">&#128196;</span>
+                <span>Resume Analyzer</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="sidebar-link" data-module="AI Tutor">
+                <span class="sidebar-icon" aria-hidden="true">&#10024;</span>
+                <span>AI Tutor</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <button type="button" class="sidebar-link" data-module="My Profile">
+          <span class="sidebar-icon" aria-hidden="true">&#128100;</span>
+          <span>My Profile</span>
+        </button>
+
+        <button id="logoutBtn" type="button" class="sidebar-link logout-link">
+          <span class="sidebar-icon" aria-hidden="true">&#10140;</span>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- ===================================================================
+         MAIN WORKSPACE
+         =================================================================== -->
+    <div class="dashboard-main">
+      <!-- Top Header -->
+      <header class="dashboard-header">
+        <div class="header-left">
+          <button
+            id="mobileMenuBtn"
+            class="mobile-menu-btn"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="dashboardSidebar"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <div class="welcome-block">
+            <h1 id="aptPageTitle">Aptitude <span class="text-gradient">Practice</span></h1>
+            <p id="aptPageSubtitle">Select a category and difficulty level to start a timed placement quiz.</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <a href="dashboard.html" class="btn btn-outline" style="padding: 0.55rem 1rem; font-size: 0.86rem;">
+            &larr; Dashboard
+          </a>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <!-- ===============================================================
+             VIEW 1: CATEGORY & DIFFICULTY SELECTION
+             =============================================================== -->
+        <section id="categoryView" aria-label="Aptitude Categories">
+          <div class="glass-card aptitude-toolbar" style="margin-bottom: 1.25rem;">
+            <div>
+              <strong>Difficulty Filter:</strong>
+              <span class="text-muted" style="font-size: 0.88rem; margin-left: 0.35rem;">
+                Choose All Levels or focus on Easy, Medium, or Hard.
+              </span>
+            </div>
+
+            <div class="difficulty-pills" role="group" aria-label="Difficulty level filter">
+              <button type="button" class="diff-pill active" data-difficulty="All">All Levels</button>
+              <button type="button" class="diff-pill" data-difficulty="Easy">Easy</button>
+              <button type="button" class="diff-pill" data-difficulty="Medium">Medium</button>
+              <button type="button" class="diff-pill" data-difficulty="Hard">Hard</button>
+            </div>
+          </div>
+
+          <div id="aptCategoriesGrid" class="aptitude-categories-grid"></div>
+        </section>
+
+        <!-- ===============================================================
+             VIEW 2: ACTIVE QUIZ INTERFACE
+             =============================================================== -->
+        <section id="quizView" class="quiz-container is-hidden" aria-label="Aptitude Quiz">
+          <!-- Top Progress & Timer Bar -->
+          <div class="glass-card quiz-topbar">
+            <div class="quiz-progress-block">
+              <div class="quiz-progress-labels">
+                <span id="quizQuestionCounter">Question 1 of 6</span>
+                <span id="quizProgressPercent" class="text-gradient">17%</span>
+              </div>
+              <div class="mini-progress-track">
+                <div id="quizProgressFill" class="mini-progress-fill" style="width: 17%;"></div>
+              </div>
+            </div>
+
+            <div id="quizTimerPill" class="quiz-timer-pill" aria-live="polite">
+              <span>&#9201;</span>
+              <span id="quizTimerDisplay">00:60</span>
+            </div>
+
+            <button id="exitQuizBtn" type="button" class="btn btn-outline" style="padding: 0.5rem 0.95rem; font-size: 0.84rem;">
+              Exit Quiz
+            </button>
+          </div>
+
+          <!-- Question Stage + Navigator Palette -->
+          <div class="quiz-workspace-grid">
+            <article class="glass-card question-stage">
+              <div class="question-stage-header">
+                <span id="questionDifficultyBadge" class="meta-badge">Easy</span>
+
+                <button id="markReviewBtn" type="button" class="review-flag-btn">
+                  <span>&#9873;</span>
+                  <span id="markReviewLabel">Mark for Review</span>
+                </button>
+              </div>
+
+              <h2 id="questionPrompt" class="question-text">Question prompt loads here</h2>
+
+              <!-- 4 Multiple-Choice Options -->
+              <div id="optionsContainer" class="options-list" role="radiogroup" aria-label="Answer options"></div>
+
+              <!-- Previous / Next / Submit Controls -->
+              <div class="quiz-nav-actions">
+                <button id="prevQuestionBtn" type="button" class="btn btn-outline">
+                  &larr; Previous
+                </button>
+
+                <div class="quiz-nav-group">
+                  <button id="nextQuestionBtn" type="button" class="btn btn-outline">
+                    Next &rarr;
+                  </button>
+                  <button id="submitQuizBtn" type="button" class="btn btn-neon">
+                    Submit Quiz
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Question Palette Sidebar -->
+            <aside class="glass-card palette-card" aria-label="Question Navigator">
+              <div>
+                <h3 class="panel-title" style="font-size: 1rem;">Question Palette</h3>
+                <p class="panel-subtitle">Jump to any question or review flagged ones</p>
+              </div>
+
+              <div id="paletteGrid" class="palette-grid"></div>
+
+              <div class="palette-legend">
+                <div class="legend-item">
+                  <span class="legend-dot" style="background: rgba(139, 92, 246, 0.7);"></span>
+                  <span>Answered</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-dot" style="background: #f59e0b;"></span>
+                  <span>Marked for Review</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-dot" style="border: 1px solid #22d3ee;"></span>
+                  <span>Current Question</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             VIEW 3: QUIZ RESULT & EXPLANATIONS
+             =============================================================== -->
+        <section id="resultView" class="quiz-container is-hidden" aria-label="Quiz Results">
+          <article class="glass-card result-summary-card">
+            <div class="result-header">
+              <div>
+                <span class="section-badge">Quiz Completed</span>
+                <h2 id="resultCategoryHeading" style="margin-top: 0.65rem; font-size: 1.6rem;">
+                  Quantitative Aptitude Results
+                </h2>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+                <button id="retryQuizBtn" type="button" class="btn btn-outline">Retry Quiz</button>
+                <button id="backToCategoriesBtn" type="button" class="btn btn-neon">Back to Categories</button>
+              </div>
+            </div>
+
+            <!-- 5 Summary Metrics -->
+            <div class="result-stats-grid">
+              <div class="result-stat-box">
+                <div id="resAttempted" class="result-stat-value text-gradient">0</div>
+                <div class="result-stat-label">Questions Attempted</div>
+              </div>
+              <div class="result-stat-box">
+                <div id="resCorrect" class="result-stat-value" style="color: #34d399;">0</div>
+                <div class="result-stat-label">Correct Answers</div>
+              </div>
+              <div class="result-stat-box">
+                <div id="resIncorrect" class="result-stat-value" style="color: #fb7185;">0</div>
+                <div class="result-stat-label">Incorrect / Unanswered</div>
+              </div>
+              <div class="result-stat-box">
+                <div id="resAccuracy" class="result-stat-value text-gradient">0%</div>
+                <div class="result-stat-label">Accuracy</div>
+              </div>
+              <div class="result-stat-box">
+                <div id="resTimeTaken" class="result-stat-value" style="color: var(--neon-cyan);">00:00</div>
+                <div class="result-stat-label">Time Taken</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Question-by-Question Answers & Explanations -->
+          <div id="explanationsList" class="explanations-list"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="appToast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Separate Modular JavaScript -->
+  <script src="../js/main.js" defer></script>
+  <script src="../data/aptitude-data.js" defer></script>
+  <script src="../js/modules/aptitude.js" defer></script>
+</body>
+</html>

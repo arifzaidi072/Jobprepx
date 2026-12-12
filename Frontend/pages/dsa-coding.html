@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="HireReady AI DSA & Coding Practice — Practice 13 DSA topics with Monaco Editor across Java, Python, and C++." />
+  <title>DSA &amp; Coding Practice | HireReady AI</title>
+
+  <!-- Modern Professional Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Separate Modular CSS Files -->
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/dsa-coding.css" />
+</head>
+<body class="dashboard-body">
+  <div class="dashboard-shell">
+    <!-- ===================================================================
+         SIDEBAR NAVIGATION
+         =================================================================== -->
+    <aside id="dashboardSidebar" class="sidebar" aria-label="Student Navigation">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <a href="../index.html" class="brand-logo" aria-label="HireReady AI Landing Page">
+            <span class="brand-badge">HR</span>
+            <span>HireReady <span class="text-gradient">AI</span></span>
+          </a>
+
+          <button
+            id="sidebarCloseBtn"
+            class="sidebar-close-btn"
+            type="button"
+            aria-label="Close sidebar"
+          >
+            &times;
+          </button>
+        </div>
+
+        <nav aria-label="Preparation Modules">
+          <p class="sidebar-group-label">Preparation</p>
+          <ul class="sidebar-nav">
+            <li>
+              <a href="dashboard.html" class="sidebar-link">
+                <span class="sidebar-icon" aria-hidden="true">&#9733;</span>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="company-prep.html" class="sidebar-link">
+                <span class="sidebar-icon" aria-hidden="true">&#127970;</span>
+                <span>Company Preparation</span>
+              </a>
+            </li>
+            <li>
+              <a href="aptitude.html" class="sidebar-link">
+                <span class="sidebar-icon" aria-hidden="true">&#9889;</span>
+                <span>Aptitude Practice</span>
+              </a>
+            </li>
+            <li>
+              <a href="technical-prep.html" class="sidebar-link">
+                <span class="sidebar-icon" aria-hidden="true">&#128187;</span>
+                <span>Technical Preparation</span>
+              </a>
+            </li>
+            <li>
+              <a href="dsa-coding.html" class="sidebar-link active">
+                <span class="sidebar-icon" aria-hidden="true">&lt;/&gt;</span>
+                <span>DSA &amp; Coding</span>
+              </a>
+            </li>
+            <li>
+              <a href="mock-interview.html" class="sidebar-link">
+                <span class="sidebar-icon" aria-hidden="true">&#127897;</span>
+                <span>AI Mock Interview</span>
+              </a>
+            </li>
+            <li>
+              <button type="button" class="sidebar-link" data-module="Resume Analyzer">
+                <span class="sidebar-icon" aria-hidden="true">&#128196;</span>
+                <span>Resume Analyzer</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="sidebar-link" data-module="AI Tutor">
+                <span class="sidebar-icon" aria-hidden="true">&#10024;</span>
+                <span>AI Tutor</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <button type="button" class="sidebar-link" data-module="My Profile">
+          <span class="sidebar-icon" aria-hidden="true">&#128100;</span>
+          <span>My Profile</span>
+        </button>
+
+        <button id="logoutBtn" type="button" class="sidebar-link logout-link">
+          <span class="sidebar-icon" aria-hidden="true">&#10140;</span>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- ===================================================================
+         MAIN IDE WORKSPACE
+         =================================================================== -->
+    <div class="dashboard-main">
+      <!-- Top Header -->
+      <header class="dashboard-header">
+        <div class="header-left">
+          <button
+            id="mobileMenuBtn"
+            class="mobile-menu-btn"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="dashboardSidebar"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <div class="welcome-block">
+            <h1>DSA &amp; <span class="text-gradient">Coding Arena</span></h1>
+            <p>Practice curated coding patterns with Monaco Editor across Java, Python, and C++.</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <span class="demo-badge">Frontend IDE Demo</span>
+          <a href="dashboard.html" class="btn btn-outline" style="padding: 0.55rem 1rem; font-size: 0.85rem;">
+            &larr; Dashboard
+          </a>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <!-- ===============================================================
+             1. PROGRESS TRACKING SUMMARY
+             =============================================================== -->
+        <section class="dsa-stats-grid" aria-label="Coding Progress Summary">
+          <article class="glass-card dsa-stat-card">
+            <span class="dsa-stat-label">Problems Solved</span>
+            <div id="statSolvedTotal" class="dsa-stat-val text-gradient">0 / 16</div>
+            <div class="mini-progress-track">
+              <div id="statSolvedBar" class="mini-progress-fill" style="width: 0%;"></div>
+            </div>
+          </article>
+
+          <article class="glass-card dsa-stat-card">
+            <span class="dsa-stat-label">Difficulty Breakdown</span>
+            <div class="diff-breakdown" style="margin-top: 0.2rem;">
+              <span id="statEasySolved" class="diff-pill-tag diff-easy">Easy: 0</span>
+              <span id="statMediumSolved" class="diff-pill-tag diff-medium">Medium: 0</span>
+              <span id="statHardSolved" class="diff-pill-tag diff-hard">Hard: 0</span>
+            </div>
+          </article>
+
+          <article class="glass-card dsa-stat-card">
+            <span class="dsa-stat-label">Success Rate</span>
+            <div id="statSuccessRate" class="dsa-stat-val text-gradient">0%</div>
+            <span id="statSubmissionsMeta" class="text-muted" style="font-size: 0.78rem;">0 demo submissions</span>
+          </article>
+
+          <article class="glass-card dsa-stat-card">
+            <span class="dsa-stat-label">Topics Practiced</span>
+            <div id="statTopicsPracticed" class="dsa-stat-val text-gradient">0 / 13</div>
+            <span class="text-muted" style="font-size: 0.78rem;">Across all core DSA tracks</span>
+          </article>
+        </section>
+
+        <!-- Topic-Wise Progress Strip -->
+        <section class="glass-card topic-progress-panel" aria-label="Topic-wise Progress">
+          <div class="panel-header">
+            <h2 style="font-size: 0.96rem; font-weight: 700;">Topic-Wise Progress (Click a topic to filter)</h2>
+            <span class="text-muted" style="font-size: 0.8rem;">13 DSA Topics</span>
+          </div>
+          <div id="topicProgressChips" class="topic-chips-scroll"></div>
+        </section>
+
+        <!-- ===============================================================
+             2. FILTERS BAR (TOPIC, DIFFICULTY, PROGRAMMING LANGUAGE)
+             =============================================================== -->
+        <section class="glass-card dsa-filter-bar" aria-label="Problem Filters">
+          <div class="filter-field">
+            <label for="topicFilter">DSA Topic</label>
+            <select id="topicFilter" class="filter-select">
+              <option value="all">All Topics (13)</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="difficultyFilter">Difficulty</label>
+            <select id="difficultyFilter" class="filter-select">
+              <option value="all">All Difficulties</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="languageFilter">Programming Language</label>
+            <select id="languageFilter" class="filter-select">
+              <option value="java">Java</option>
+              <option value="python">Python</option>
+              <option value="cpp">C++</option>
+            </select>
+          </div>
+
+          <button id="resetFiltersBtn" type="button" class="btn btn-outline" style="padding: 0.65rem 1rem;">
+            Reset Filters
+          </button>
+        </section>
+
+        <!-- ===============================================================
+             3. SPLIT IDE LAYOUT: PROBLEM LIST + DESCRIPTION + MONACO EDITOR
+             =============================================================== -->
+        <section class="ide-layout" aria-label="Coding Workspace">
+          <!-- Left: Problem Selector List -->
+          <aside class="glass-card problems-list-panel" aria-label="Filtered Problems">
+            <div class="panel-header">
+              <h2 style="font-size: 0.95rem; font-weight: 700;">Problems</h2>
+              <span id="filteredProblemCount" class="text-muted" style="font-size: 0.78rem;">16 problems</span>
+            </div>
+            <div id="problemsList" style="display: flex; flex-direction: column; gap: 0.55rem;"></div>
+          </aside>
+
+          <!-- Right: Problem Details + Monaco Editor + Test Cases & Output -->
+          <div id="ideWorkspace" class="ide-workspace">
+            <!-- Problem Statement Column -->
+            <article id="problemDetailCard" class="glass-card problem-detail-card">
+              <div class="problem-header-top">
+                <span id="problemIndexLabel" class="text-muted" style="font-size: 0.82rem;">Problem 1 of 16</span>
+                <div class="problem-nav-btns">
+                  <button id="prevProblemBtn" type="button" class="btn btn-outline" style="padding: 0.4rem 0.75rem; font-size: 0.8rem;">
+                    &larr; Prev
+                  </button>
+                  <button id="nextProblemBtn" type="button" class="btn btn-outline" style="padding: 0.4rem 0.75rem; font-size: 0.8rem;">
+                    Next &rarr;
+                  </button>
+                </div>
+              </div>
+
+              <h2 id="problemTitle" class="problem-title">Two Sum</h2>
+
+              <div class="problem-tags">
+                <span id="problemDifficultyBadge" class="diff-pill-tag diff-easy">Easy</span>
+                <span id="problemTopicBadge" class="diff-pill-tag">Arrays</span>
+              </div>
+
+              <p id="problemDescription" class="problem-desc"></p>
+
+              <!-- Input / Output Examples -->
+              <div class="detail-subblock">
+                <h3>Examples</h3>
+                <div id="problemExamples" style="display: flex; flex-direction: column; gap: 0.6rem;"></div>
+              </div>
+
+              <!-- Constraints -->
+              <div class="detail-subblock">
+                <h3>Constraints</h3>
+                <ul id="problemConstraints" class="constraints-list"></ul>
+              </div>
+
+              <!-- Expected Time & Space Complexity -->
+              <div class="detail-subblock">
+                <h3>Expected Complexity</h3>
+                <div class="complexity-grid">
+                  <div class="complexity-box">
+                    <strong>Time:</strong> <span id="problemTimeComplexity" class="text-gradient">O(n)</span>
+                  </div>
+                  <div class="complexity-box">
+                    <strong>Space:</strong> <span id="problemSpaceComplexity" class="text-gradient">O(n)</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Toggleable Hints -->
+              <div class="detail-subblock">
+                <button id="toggleHintBtn" type="button" class="hint-toggle-btn">
+                  Show Hints
+                </button>
+                <div id="problemHintsBox" class="hints-box"></div>
+              </div>
+            </article>
+
+            <!-- Monaco Code Editor + Sample Test Cases + Output Column -->
+            <div class="editor-column">
+              <article class="glass-card editor-panel">
+                <div class="editor-toolbar">
+                  <div class="editor-lang-group">
+                    <label for="editorLanguageSelect" style="font-size: 0.82rem; color: var(--text-secondary);">
+                      Language:
+                    </label>
+                    <select id="editorLanguageSelect" class="filter-select" style="padding: 0.42rem 0.75rem; font-size: 0.85rem;">
+                      <option value="java">Java</option>
+                      <option value="python">Python</option>
+                      <option value="cpp">C++</option>
+                    </select>
+                  </div>
+
+                  <div class="editor-actions">
+                    <button id="resetCodeBtn" type="button" class="btn btn-outline" style="padding: 0.48rem 0.85rem; font-size: 0.82rem;">
+                      Reset Code
+                    </button>
+                    <button id="runCodeBtn" type="button" class="btn btn-outline" style="padding: 0.48rem 0.95rem; font-size: 0.84rem;">
+                      &#9654; Run Code
+                    </button>
+                    <button id="submitCodeBtn" type="button" class="btn btn-neon" style="padding: 0.48rem 1rem; font-size: 0.84rem;">
+                      Submit
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Monaco Editor Host (with automatic textarea fallback if offline) -->
+                <div id="monacoEditorHost" class="monaco-host" aria-label="Code Editor"></div>
+              </article>
+
+              <!-- Sample Test Cases & Output Section -->
+              <article class="glass-card console-panel">
+                <div class="panel-header">
+                  <h3 style="font-size: 0.95rem; font-weight: 700;">Sample Test Cases &amp; Output</h3>
+                  <span class="demo-badge">Demo Execution (No Backend Compiler)</span>
+                </div>
+
+                <div id="testCaseTabs" class="testcase-tabs"></div>
+
+                <div id="activeTestCaseBox" class="example-box"></div>
+
+                <div>
+                  <div style="font-size: 0.78rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.4rem;">
+                    OUTPUT CONSOLE
+                  </div>
+                  <div id="outputConsole" class="output-console">Ready. Write your solution in the editor and click "Run Code" or "Submit" to preview demo output.</div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="appToast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Monaco Editor AMD Loader (CDN) + Separate Modular Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs/loader.min.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../data/dsa-data.js" defer></script>
+  <script src="../js/modules/dsa-coding.js" defer></script>
+</body>
+</html>

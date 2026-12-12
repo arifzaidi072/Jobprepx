@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="HireReady AI — Your AI Placement Companion for adaptive aptitude, technical learning, DSA, company prep, and AI mock interviews."
+  />
+  <title>HireReady AI | Your AI Placement Companion</title>
+
+  <!-- Modern Professional Typography (Plus Jakarta Sans with clean system fallback) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Separate Modular CSS Files -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       1. TOP NAVIGATION BAR
+       ===================================================================== -->
+  <header id="navbar" class="navbar">
+    <div class="container navbar-inner">
+      <!-- Left: Brand Logo -->
+      <a href="#home" class="brand-logo" aria-label="HireReady AI Home">
+        <span class="brand-badge">HR</span>
+        <span>HireReady <span class="text-gradient">AI</span></span>
+      </a>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button
+        id="menuToggleBtn"
+        class="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="navMenu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Navigation Links & Action Buttons -->
+      <nav id="navMenu" class="nav-menu" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#features" class="nav-link">Features</a></li>
+          <li><a href="#companies" class="nav-link">Companies</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a id="loginBtn" href="pages/login.html" class="btn btn-ghost">Login</a>
+          <a id="navGetStartedBtn" href="pages/register.html" class="btn btn-neon">Get Started</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         2. HERO SECTION
+         ===================================================================== -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <!-- Left Column: Headline, Description, CTAs -->
+        <div class="hero-content">
+          <span class="section-badge">GenAI-Powered Placement Platform</span>
+
+          <h1 class="hero-title">
+            Your <span class="text-gradient">AI Placement</span> Companion.
+          </h1>
+
+          <p class="hero-description">
+            Master aptitude rounds, core technical subjects, DSA coding challenges, and
+            real-world AI mock interviews with an adaptive roadmap tailored to your
+            target companies and skill gaps.
+          </p>
+
+          <div class="hero-cta">
+            <button id="heroGetStartedBtn" type="button" class="btn btn-neon">
+              Get Started
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+            <button id="watchDemoBtn" type="button" class="btn btn-outline">
+              <span aria-hidden="true">&#9654;</span>
+              Watch Demo
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Futuristic AI/Student Illustration & Floating Cards -->
+        <div class="hero-visual">
+          <div class="hero-glow-orb" aria-hidden="true"></div>
+
+          <img
+            src="assets/images/hero-illustration.svg"
+            alt="Futuristic AI placement workspace and student illustration"
+            class="hero-illustration"
+          />
+
+          <!-- Floating Feature Cards -->
+          <div class="floating-card float-tutor">
+            <span class="floating-icon" aria-hidden="true">&#10024;</span>
+            <div>
+              AI Tutor
+              <span class="floating-sub">24/7 Adaptive Doubt Solver</span>
+            </div>
+          </div>
+
+          <div class="floating-card float-aptitude">
+            <span class="floating-icon" aria-hidden="true">&#9889;</span>
+            <div>
+              Aptitude Practice
+              <span class="floating-sub">Timed Quant &amp; Logic Drills</span>
+            </div>
+          </div>
+
+          <div class="floating-card float-dsa">
+            <span class="floating-icon" aria-hidden="true">&lt;/&gt;</span>
+            <div>
+              DSA &amp; Coding
+              <span class="floating-sub">Pattern-Based Tracks</span>
+            </div>
+          </div>
+
+          <div class="floating-card float-company">
+            <span class="floating-icon" aria-hidden="true">&#127919;</span>
+            <div>
+              Company Preparation
+              <span class="floating-sub">Role-Specific Blueprints</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. STATISTICS SECTION
+         ===================================================================== -->
+    <section class="stats-section" aria-label="Platform Statistics">
+      <div class="container">
+        <div class="stats-grid">
+          <article class="glass-card stat-card reveal">
+            <div class="stat-value text-gradient" data-counter="50000" data-suffix="+">50,000+</div>
+            <h2 class="stat-label">Students</h2>
+            <p class="stat-caption">Preparing smarter with adaptive study paths</p>
+          </article>
+
+          <article class="glass-card stat-card reveal">
+            <div class="stat-value text-gradient" data-counter="120" data-suffix="+">120+</div>
+            <h2 class="stat-label">Companies</h2>
+            <p class="stat-caption">Dedicated hiring blueprints &amp; round guides</p>
+          </article>
+
+          <article class="glass-card stat-card reveal">
+            <div class="stat-value text-gradient">24/7</div>
+            <h2 class="stat-label">AI Learning Support</h2>
+            <p class="stat-caption">Instant hints, code feedback &amp; concept clarity</p>
+          </article>
+
+          <article class="glass-card stat-card reveal">
+            <div class="stat-value text-gradient">100%</div>
+            <h2 class="stat-label">Personalized Preparation</h2>
+            <p class="stat-caption">Tailored to your pace, strengths &amp; dream role</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. FEATURES SECTION
+         ===================================================================== -->
+    <section id="features" class="features-section">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-badge">Core Capabilities</span>
+          <h2>
+            Everything You Need to <span class="text-gradient">Crack Placements</span>
+          </h2>
+          <p>
+            Four intelligent preparation pillars designed to take you from foundational
+            concepts to confident offer-winning interviews.
+          </p>
+        </header>
+
+        <div class="features-grid">
+          <article class="glass-card feature-card reveal">
+            <div class="feature-icon-box" aria-hidden="true">&#129518;</div>
+            <h3>Aptitude Preparation</h3>
+            <p>
+              Practice quantitative aptitude, logical reasoning, and verbal ability with
+              adaptive difficulty levels, speed analytics, and step-by-step AI shortcuts.
+            </p>
+            <div class="feature-tags">
+              <span class="feature-tag">Quant &amp; DI</span>
+              <span class="feature-tag">Logical Reasoning</span>
+              <span class="feature-tag">Timed Mocks</span>
+            </div>
+          </article>
+
+          <article class="glass-card feature-card reveal">
+            <div class="feature-icon-box" aria-hidden="true">&#128187;</div>
+            <h3>Technical Preparation</h3>
+            <p>
+              Strengthen core CS fundamentals across DBMS, Operating Systems, Computer
+              Networks, OOP, and DSA through structured notes and interactive quizzes.
+            </p>
+            <div class="feature-tags">
+              <span class="feature-tag">DSA &amp; Coding</span>
+              <span class="feature-tag">OS &amp; DBMS</span>
+              <span class="feature-tag">System Basics</span>
+            </div>
+          </article>
+
+          <article class="glass-card feature-card reveal">
+            <div class="feature-icon-box" aria-hidden="true">&#127970;</div>
+            <h3>Company-Based Preparation</h3>
+            <p>
+              Follow curated hiring tracks modeled on top product and service companies—complete
+              with test patterns, past interview themes, and role-specific checklists.
+            </p>
+            <div class="feature-tags">
+              <span class="feature-tag">Hiring Patterns</span>
+              <span class="feature-tag">Previous Questions</span>
+              <span class="feature-tag">Role Roadmaps</span>
+            </div>
+          </article>
+
+          <article class="glass-card feature-card reveal">
+            <div class="feature-icon-box" aria-hidden="true">&#127897;</div>
+            <h3>AI Mock Interview</h3>
+            <p>
+              Simulate realistic HR and technical interviews with an AI interviewer that
+              evaluates clarity, problem-solving depth, and delivers actionable feedback.
+            </p>
+            <div class="feature-tags">
+              <span class="feature-tag">Technical &amp; HR</span>
+              <span class="feature-tag">Instant Scoring</span>
+              <span class="feature-tag">AI Feedback</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. COMPANIES SHOWCASE STRIP
+         ===================================================================== -->
+    <section id="companies" class="companies-section">
+      <div class="container">
+        <div class="glass-card companies-banner reveal">
+          <span class="section-badge">Target Top Recruiters</span>
+          <h2>Built Around Real <span class="text-gradient">Company Hiring Flows</span></h2>
+          <p class="text-muted">
+            Practice curated tracks aligned with top technology and consulting recruiters.
+          </p>
+
+          <div class="company-pills">
+            <span class="company-pill">Google</span>
+            <span class="company-pill">Microsoft</span>
+            <span class="company-pill">Amazon</span>
+            <span class="company-pill">TCS Digital</span>
+            <span class="company-pill">Infosys SP</span>
+            <span class="company-pill">Atlassian</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       6. FOOTER / ABOUT SECTION
+       ===================================================================== -->
+  <footer id="about" class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <a href="#home" class="brand-logo">
+          <span class="brand-badge">HR</span>
+          <span>HireReady <span class="text-gradient">AI</span></span>
+        </a>
+        <p>
+          HireReady AI is a GenAI-powered adaptive placement preparation platform helping
+          students bridge skill gaps across aptitude, technical mastery, DSA, and interviews.
+        </p>
+      </div>
+
+      <p class="footer-meta">
+        &copy; 2026 HireReady AI. Built with HTML5, CSS3 &amp; Vanilla JavaScript.
+      </p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       7. INTERACTIVE DEMO PREVIEW MODAL & TOAST
+       ===================================================================== -->
+  <div id="demoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+    <div class="glass-card modal-card">
+      <button id="closeDemoBtn" class="modal-close" type="button" aria-label="Close demo preview">
+        &times;
+      </button>
+      <span class="section-badge">Interactive Preview</span>
+      <h2 id="demoModalTitle" style="margin-top: 0.75rem;">
+        See How <span class="text-gradient">HireReady AI</span> Adapts
+      </h2>
+      <p class="text-muted" style="margin-top: 0.4rem; font-size: 0.94rem;">
+        Sample adaptive placement session generated for a Software Engineer aspirant:
+      </p>
+
+      <div class="demo-preview-box">
+        <div>&gt; Target Role: Software Development Engineer</div>
+        <div>&gt; Diagnostic Check: Trees &amp; Probability need focus</div>
+        <div>&gt; Today&apos;s AI Plan:</div>
+        <div>&nbsp;&nbsp;1. 15-min Timed Aptitude Drill (Probability)</div>
+        <div>&nbsp;&nbsp;2. 2 Curated DSA Problems (Binary Tree BFS)</div>
+        <div>&nbsp;&nbsp;3. 10-min AI Technical Mock Interview</div>
+      </div>
+
+      <div style="margin-top: 1.25rem; display: flex; justify-content: flex-end;">
+        <button id="demoGotItBtn" type="button" class="btn btn-neon">Explore Features</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="appToast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Separate Vanilla JavaScript Files -->
+  <script src="js/main.js" defer></script>
+  <script src="js/modules/landing.js" defer></script>
+</body>
+</html>

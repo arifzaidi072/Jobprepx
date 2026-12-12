@@ -1,0 +1,501 @@
+/* ==========================================================================
+   HireReady AI - DSA & Coding Practice IDE Styles
+   Purpose: Dark coding IDE theme, progress summary cards, topic-wise progress
+            pills, filter bar, split problem-statement + Monaco Editor layout,
+            sample test cases, and transparent Demo Output console.
+   ========================================================================== */
+
+.is-hidden {
+  display: none !important;
+}
+
+/* --- Progress Tracking Row --- */
+.dsa-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.dsa-stat-card {
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.dsa-stat-card:hover {
+  transform: translateY(-2px);
+}
+
+.dsa-stat-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.dsa-stat-val {
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.diff-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+}
+
+.diff-pill-tag {
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-full);
+  background: rgba(3, 7, 18, 0.65);
+  border: 1px solid var(--border-subtle);
+}
+
+.diff-easy { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
+.diff-medium { color: #fde68a; border-color: rgba(245, 158, 11, 0.35); }
+.diff-hard { color: #fda4af; border-color: rgba(244, 63, 94, 0.35); }
+
+/* --- Topic-Wise Progress Strip --- */
+.topic-progress-panel {
+  padding: 1.15rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.topic-progress-panel:hover {
+  transform: none;
+}
+
+.topic-chips-scroll {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.topic-progress-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.38rem 0.78rem;
+  border-radius: var(--radius-full);
+  background: rgba(3, 7, 18, 0.72);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.topic-progress-chip:hover,
+.topic-progress-chip.active {
+  border-color: var(--neon-purple);
+  color: var(--text-primary);
+}
+
+.topic-progress-chip.is-complete {
+  border-color: rgba(34, 211, 238, 0.5);
+  color: var(--neon-cyan);
+}
+
+/* --- Filter Toolbar --- */
+.dsa-filter-bar {
+  padding: 1rem 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(170px, 1fr)) auto;
+  gap: 0.85rem;
+  align-items: end;
+}
+
+.dsa-filter-bar:hover {
+  transform: none;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.filter-field label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.filter-select {
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: rgba(3, 7, 18, 0.85);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.filter-select:focus {
+  border-color: var(--neon-purple);
+}
+
+/* --- Problems List + IDE Workspace Split --- */
+.ide-layout {
+  display: grid;
+  grid-template-columns: 310px 1fr;
+  gap: 1.15rem;
+  align-items: start;
+}
+
+/* Left Sidebar List of Filtered Problems */
+.problems-list-panel {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  max-height: 760px;
+  overflow-y: auto;
+}
+
+.problems-list-panel:hover {
+  transform: none;
+}
+
+.problem-list-item {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border-radius: var(--radius-md);
+  background: rgba(3, 7, 18, 0.65);
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.problem-list-item:hover {
+  border-color: var(--neon-blue);
+}
+
+.problem-list-item.active {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.22), rgba(59, 130, 246, 0.16));
+  border-color: var(--neon-purple);
+}
+
+.problem-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.problem-item-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.problem-item-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+.solved-check {
+  color: #34d399;
+  font-weight: 700;
+}
+
+/* Right Main Coding Workspace (Problem Details + Editor) */
+.ide-workspace {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  gap: 1.15rem;
+  align-items: start;
+}
+
+.problem-detail-card {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.problem-detail-card:hover {
+  transform: none;
+}
+
+.problem-header-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.problem-nav-btns {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.problem-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.problem-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.problem-desc {
+  font-size: 0.93rem;
+  color: #cbd5e1;
+  line-height: 1.65;
+}
+
+.detail-subblock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.detail-subblock h3 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--neon-cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.example-box {
+  padding: 0.78rem 0.95rem;
+  border-radius: var(--radius-sm);
+  background: #020617;
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: #e2e8f0;
+  line-height: 1.55;
+}
+
+.constraints-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.constraints-list li::before {
+  content: '• ';
+  color: var(--neon-purple);
+}
+
+.complexity-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.7rem;
+}
+
+.complexity-box {
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: rgba(3, 7, 18, 0.7);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+}
+
+.hint-toggle-btn {
+  align-self: flex-start;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: rgba(139, 92, 246, 0.14);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  color: #ddd6fe;
+}
+
+.hints-box {
+  display: none;
+  padding: 0.8rem 0.95rem;
+  border-radius: var(--radius-sm);
+  background: rgba(15, 23, 42, 0.85);
+  border-left: 2px solid var(--neon-purple);
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+
+.hints-box.is-open {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+/* --- Editor & Console Panel --- */
+.editor-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.editor-panel {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.editor-panel:hover {
+  transform: none;
+}
+
+.editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.editor-lang-group {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.monaco-host {
+  width: 100%;
+  height: 360px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(99, 102, 241, 0.32);
+  background: #020617;
+}
+
+.fallback-textarea {
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  border: none;
+  outline: none;
+  resize: none;
+  background: #020617;
+  color: #e2e8f0;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+/* Sample Test Cases & Demo Output */
+.console-panel {
+  padding: 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.console-panel:hover {
+  transform: none;
+}
+
+.testcase-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.testcase-tab {
+  padding: 0.35rem 0.78rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: rgba(3, 7, 18, 0.75);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.testcase-tab.active {
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+  background: rgba(34, 211, 238, 0.12);
+}
+
+.demo-badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-full);
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  color: #fde68a;
+}
+
+.output-console {
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  background: #020617;
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+  white-space: pre-wrap;
+}
+
+.output-console.is-demo-success {
+  border-color: rgba(34, 211, 238, 0.45);
+  color: #a5f3fc;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1280px) {
+  .ide-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .problems-list-panel {
+    max-height: 280px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .dsa-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ide-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .dsa-filter-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .dsa-stats-grid,
+  .dsa-filter-bar,
+  .complexity-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .monaco-host {
+    height: 300px;
+  }
+}

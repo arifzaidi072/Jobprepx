@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sign in to HireReady AI to access your adaptive placement preparation." />
+  <title>Login | HireReady AI</title>
+
+  <!-- Modern Professional Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Shared Theme & Auth Styles -->
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/auth.css" />
+</head>
+<body class="auth-page">
+  <!-- Top Brand Bar -->
+  <header class="auth-header">
+    <div class="container auth-header-inner">
+      <a href="../index.html" class="brand-logo" aria-label="HireReady AI Home">
+        <span class="brand-badge">HR</span>
+        <span>HireReady <span class="text-gradient">AI</span></span>
+      </a>
+
+      <a href="../index.html" class="back-home-link">&larr; Back to Home</a>
+    </div>
+  </header>
+
+  <!-- Centered Login Card -->
+  <main class="auth-main">
+    <div class="auth-wrapper">
+      <div class="auth-glow" aria-hidden="true"></div>
+
+      <section class="glass-card auth-card" aria-labelledby="loginHeading">
+        <header class="auth-card-header">
+          <span class="section-badge">Student Portal</span>
+          <h1 id="loginHeading">Welcome <span class="text-gradient">Back</span></h1>
+          <p>Sign in to continue your AI-powered placement preparation.</p>
+        </header>
+
+        <form id="loginForm" class="auth-form" novalidate>
+          <!-- Email Input -->
+          <div class="form-group">
+            <label for="loginEmail" class="form-label">Email Address</label>
+            <input
+              type="email"
+              id="loginEmail"
+              name="email"
+              class="form-input"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            />
+            <span id="loginEmailError" class="field-error" role="alert"></span>
+          </div>
+
+          <!-- Password Input with Show/Hide Toggle -->
+          <div class="form-group">
+            <label for="loginPassword" class="form-label">Password</label>
+            <div class="input-wrapper">
+              <input
+                type="password"
+                id="loginPassword"
+                name="password"
+                class="form-input has-toggle"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                data-target="loginPassword"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                Show
+              </button>
+            </div>
+            <span id="loginPasswordError" class="field-error" role="alert"></span>
+          </div>
+
+          <!-- Remember Me & Forgot Password -->
+          <div class="auth-options">
+            <label class="checkbox-label">
+              <input type="checkbox" id="rememberMe" name="rememberMe" />
+              <span>Remember me</span>
+            </label>
+
+            <button type="button" id="forgotPasswordBtn" class="text-action-btn">
+              Forgot password?
+            </button>
+          </div>
+
+          <!-- Form Status Feedback -->
+          <div id="loginStatus" class="form-status" role="status" aria-live="polite"></div>
+
+          <!-- Login Button -->
+          <button type="submit" class="btn btn-neon btn-full">Login</button>
+        </form>
+
+        <footer class="auth-footer">
+          Don&apos;t have an account?
+          <a href="register.html" class="auth-link">Create account</a>
+        </footer>
+      </section>
+    </div>
+  </main>
+
+  <div id="appToast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Separate Modular JavaScript -->
+  <script src="../js/main.js" defer></script>
+  <script src="../js/utils/validation.js" defer></script>
+  <script src="../js/modules/login.js" defer></script>
+</body>
+</html>

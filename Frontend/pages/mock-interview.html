@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="HireReady AI Mock Interview — Simulated technical, HR, and behavioral interview practice with voice input and structured feedback." />
+  <title>AI Mock Interview | HireReady AI</title>
+
+  <!-- Modern Professional Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Separate Modular CSS Files -->
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/mock-interview.css" />
+</head>
+<body class="dashboard-body">
+  <div class="dashboard-shell">
+    <!-- ===================================================================
+         SIDEBAR NAVIGATION
+         =================================================================== -->
+    <aside id="dashboardSidebar" class="sidebar" aria-label="Student Navigation">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <a href="../index.html" class="brand-logo" aria-label="HireReady AI Landing Page">
+            <span class="brand-badge">HR</span>
+            <span>HireReady <span class="text-gradient">AI</span></span>
+          </a>
+
+          <button
+            id="sidebarCloseBtn"
+            class="sidebar-close-btn"
+            type="button"
+            aria-label="Close sidebar"
+          >
+            &times;
+          </button>
+        </div>
+
+        <nav aria-label="Preparation Modules">
+          <p class="sidebar-group-label">Preparation</p>
+          <ul class="sidebar-nav">
+            <li>
+              <a href="dashboard.html" class="sidebar-link">
+                <span class="sidebar-icon" aria-hidden="true">&#9733;</span>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="company-prep.html" class="sidebar-link">
+                <span class="sidebar-icon" aria-hidden="true">&#127970;</span>
+                <span>Company Preparation</span>
+              </a>
+            </li>
+            <li>
+              <a href="aptitude.html" class="sidebar-link">
+                <span class="sidebar-icon" aria-hidden="true">&#9889;</span>
+                <span>Aptitude Practice</span>
+              </a>
+            </li>
+            <li>
+              <a href="technical-prep.html" class="sidebar-link">
+                <span class="sidebar-icon" aria-hidden="true">&#128187;</span>
+                <span>Technical Preparation</span>
+              </a>
+            </li>
+            <li>
+              <a href="dsa-coding.html" class="sidebar-link">
+                <span class="sidebar-icon" aria-hidden="true">&lt;/&gt;</span>
+                <span>DSA &amp; Coding</span>
+              </a>
+            </li>
+            <li>
+              <a href="mock-interview.html" class="sidebar-link active">
+                <span class="sidebar-icon" aria-hidden="true">&#127897;</span>
+                <span>AI Mock Interview</span>
+              </a>
+            </li>
+            <li>
+              <button type="button" class="sidebar-link" data-module="Resume Analyzer">
+                <span class="sidebar-icon" aria-hidden="true">&#128196;</span>
+                <span>Resume Analyzer</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="sidebar-link" data-module="AI Tutor">
+                <span class="sidebar-icon" aria-hidden="true">&#10024;</span>
+                <span>AI Tutor</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <button type="button" class="sidebar-link" data-module="My Profile">
+          <span class="sidebar-icon" aria-hidden="true">&#128100;</span>
+          <span>My Profile</span>
+        </button>
+
+        <button id="logoutBtn" type="button" class="sidebar-link logout-link">
+          <span class="sidebar-icon" aria-hidden="true">&#10140;</span>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- ===================================================================
+         MAIN INTERVIEW ROOM WORKSPACE
+         =================================================================== -->
+    <div class="dashboard-main">
+      <header class="dashboard-header">
+        <div class="header-left">
+          <button
+            id="mobileMenuBtn"
+            class="mobile-menu-btn"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="dashboardSidebar"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <div class="welcome-block">
+            <h1>AI Mock <span class="text-gradient">Interview Room</span></h1>
+            <p>Practice realistic interview rounds with voice input, follow-ups &amp; simulated evaluation.</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <span class="sim-badge">Simulated Demo Mode</span>
+          <a href="dashboard.html" class="btn btn-outline" style="padding: 0.55rem 1rem; font-size: 0.85rem;">
+            &larr; Dashboard
+          </a>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <!-- ===============================================================
+             VIEW 1: INTERVIEW SETUP
+             =============================================================== -->
+        <section id="setupView" aria-label="Interview Setup">
+          <article class="glass-card setup-card">
+            <div>
+              <span class="section-badge">Configure Session</span>
+              <h2 style="font-size: 1.55rem; margin-top: 0.65rem;">
+                Customize Your <span class="text-gradient">Mock Interview</span>
+              </h2>
+              <p class="text-muted" style="margin-top: 0.3rem; font-size: 0.92rem;">
+                Pick your target company, role, interview format, difficulty, and duration.
+              </p>
+            </div>
+
+            <div class="setup-grid">
+              <div class="setup-field">
+                <label for="setupCompany">Target Company</label>
+                <select id="setupCompany" class="setup-select">
+                  <option value="Google">Google</option>
+                  <option value="Amazon">Amazon</option>
+                  <option value="Microsoft">Microsoft</option>
+                  <option value="TCS">TCS</option>
+                  <option value="Infosys">Infosys</option>
+                </select>
+              </div>
+
+              <div class="setup-field">
+                <label for="setupRole">Target Role</label>
+                <select id="setupRole" class="setup-select">
+                  <option value="Java Developer">Java Developer</option>
+                  <option value="Software Developer" selected>Software Developer</option>
+                  <option value="Data Analyst">Data Analyst</option>
+                  <option value="ML Engineer">ML Engineer</option>
+                </select>
+              </div>
+
+              <div class="setup-field">
+                <label for="setupType">Interview Type</label>
+                <select id="setupType" class="setup-select">
+                  <option value="Technical">Technical</option>
+                  <option value="HR">HR</option>
+                  <option value="Behavioral">Behavioral</option>
+                  <option value="Mixed" selected>Mixed (Technical + Behavioral + HR)</option>
+                </select>
+              </div>
+
+              <div class="setup-field">
+                <label for="setupDifficulty">Difficulty Level</label>
+                <select id="setupDifficulty" class="setup-select">
+                  <option value="Beginner">Beginner</option>
+                  <option value="Intermediate" selected>Intermediate</option>
+                  <option value="Advanced">Advanced</option>
+                </select>
+              </div>
+
+              <div class="setup-field full-width">
+                <label>Interview Duration</label>
+                <div class="duration-pills" role="group" aria-label="Interview Duration">
+                  <button type="button" class="duration-pill" data-duration="10">10 mins</button>
+                  <button type="button" class="duration-pill active" data-duration="15">15 mins</button>
+                  <button type="button" class="duration-pill" data-duration="20">20 mins</button>
+                  <button type="button" class="duration-pill" data-duration="30">30 mins</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="setup-footer">
+              <span class="text-muted" style="font-size: 0.84rem;">
+                Note: Uses sample questions &amp; rule-based simulated feedback (no backend AI yet).
+              </span>
+
+              <button id="startInterviewBtn" type="button" class="btn btn-neon">
+                Start Interview &rarr;
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <!-- ===============================================================
+             VIEW 2: ACTIVE INTERVIEW INTERFACE
+             =============================================================== -->
+        <section id="interviewView" class="is-hidden" aria-label="Active Interview">
+          <!-- Top Progress & Timer Bar -->
+          <div class="glass-card interview-topbar">
+            <div class="interview-progress-wrap">
+              <div style="display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 600;">
+                <span id="interviewProgressLabel">Question 1 of 4</span>
+                <span id="interviewProgressPct" class="text-gradient">25%</span>
+              </div>
+              <div class="mini-progress-track">
+                <div id="interviewProgressFill" class="mini-progress-fill" style="width: 25%;"></div>
+              </div>
+            </div>
+
+            <div id="interviewTimerPill" class="interview-timer-pill" aria-live="polite">
+              <span>&#9201;</span>
+              <span id="interviewTimerDisplay">15:00</span>
+            </div>
+
+            <button id="endInterviewEarlyBtn" type="button" class="btn btn-outline" style="padding: 0.5rem 0.95rem; font-size: 0.84rem;">
+              Finish &amp; View Report
+            </button>
+          </div>
+
+          <div class="interview-room-grid">
+            <!-- Left: AI Interviewer Panel -->
+            <aside class="glass-card interviewer-panel" aria-label="AI Interviewer">
+              <div id="aiAvatarRing" class="ai-avatar-ring">
+                <div class="ai-avatar-core">AI</div>
+              </div>
+
+              <div>
+                <h2 id="interviewerTitle" style="font-size: 1.15rem; font-weight: 700;">
+                  Google AI Interviewer
+                </h2>
+                <p id="interviewerSubtitle" class="text-muted" style="font-size: 0.86rem;">
+                  Software Developer &bull; Mixed Panel
+                </p>
+              </div>
+
+              <div class="interviewer-meta-pills">
+                <span id="metaCompanyTag" class="meta-tag">Google</span>
+                <span id="metaTypeTag" class="meta-tag">Mixed</span>
+                <span id="metaDiffTag" class="meta-tag">Intermediate</span>
+              </div>
+
+              <div id="aiStatusBox" class="ai-status-box">
+                Interviewer is ready. Type your response or use Voice Input to dictate.
+              </div>
+            </aside>
+
+            <!-- Right: Question Box + Answer Input + Simulated Evaluation -->
+            <div class="qa-stage-column">
+              <article class="glass-card question-box-card">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;">
+                  <span id="questionCategoryBadge" class="section-badge">Technical</span>
+                  <span id="questionTopicHint" class="meta-tag">Topic Focus</span>
+                </div>
+
+                <div id="followUpActiveBanner" class="followup-banner is-hidden">
+                  <strong>Follow-up Question:</strong> Based on your previous answer, explain a bit deeper below.
+                </div>
+
+                <h2 id="interviewQuestionPrompt" class="interview-question-text">
+                  Question prompt loads here...
+                </h2>
+
+                <div>
+                  <label for="answerTextarea" class="sr-only" style="display: none;">Your Answer</label>
+                  <textarea
+                    id="answerTextarea"
+                    class="answer-textarea"
+                    placeholder="Type your structured answer here (explain your reasoning, trade-offs, or STAR examples)..."
+                  ></textarea>
+                </div>
+
+                <div class="answer-controls">
+                  <button id="voiceInputBtn" type="button" class="voice-btn">
+                    <span>&#127908;</span>
+                    <span id="voiceBtnLabel">Start Voice Input</span>
+                  </button>
+
+                  <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
+                    <button id="submitAnswerBtn" type="button" class="btn btn-neon">
+                      Submit Answer
+                    </button>
+                    <button id="nextQuestionBtn" type="button" class="btn btn-outline" disabled>
+                      Next Question &rarr;
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Simulated Evaluation & Dynamic Follow-Up Card -->
+              <article id="evaluationCard" class="glass-card eval-card is-hidden" aria-label="Simulated Answer Evaluation">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;">
+                  <h3 style="font-size: 1.05rem; font-weight: 700;">Answer Feedback</h3>
+                  <span class="sim-badge">Simulated Demo Evaluation (Rule-Based)</span>
+                </div>
+
+                <div class="eval-metrics-grid">
+                  <div class="eval-metric-box">
+                    <div class="eval-metric-top">
+                      <span>Answer Relevance</span>
+                      <span id="evalRelevanceVal" class="text-gradient">0%</span>
+                    </div>
+                    <div class="mini-progress-track">
+                      <div id="evalRelevanceBar" class="mini-progress-fill" style="width: 0%;"></div>
+                    </div>
+                  </div>
+
+                  <div class="eval-metric-box">
+                    <div class="eval-metric-top">
+                      <span>Technical Accuracy</span>
+                      <span id="evalAccuracyVal" class="text-gradient">0%</span>
+                    </div>
+                    <div class="mini-progress-track">
+                      <div id="evalAccuracyBar" class="mini-progress-fill" style="width: 0%;"></div>
+                    </div>
+                  </div>
+
+                  <div class="eval-metric-box">
+                    <div class="eval-metric-top">
+                      <span>Communication Clarity</span>
+                      <span id="evalClarityVal" class="text-gradient">0%</span>
+                    </div>
+                    <div class="mini-progress-track">
+                      <div id="evalClarityBar" class="mini-progress-fill" style="width: 0%;"></div>
+                    </div>
+                  </div>
+
+                  <div class="eval-metric-box">
+                    <div class="eval-metric-top">
+                      <span>Answer Completeness</span>
+                      <span id="evalCompletenessVal" class="text-gradient">0%</span>
+                    </div>
+                    <div class="mini-progress-track">
+                      <div id="evalCompletenessBar" class="mini-progress-fill" style="width: 0%;"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="evalSuggestionBox" class="eval-suggestion-box"></div>
+
+                <!-- Relevant Follow-Up Suggestion -->
+                <div id="followUpPromptBox" class="followup-banner is-hidden">
+                  <div style="margin-bottom: 0.55rem;">
+                    <strong>Relevant Follow-Up Question:</strong>
+                    <span id="followUpPreviewText"></span>
+                  </div>
+                  <button id="answerFollowUpBtn" type="button" class="btn btn-outline" style="padding: 0.42rem 0.9rem; font-size: 0.82rem;">
+                    Answer This Follow-Up
+                  </button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             VIEW 3: FINAL INTERVIEW REPORT
+             =============================================================== -->
+        <section id="reportView" class="is-hidden" aria-label="Interview Report">
+          <article class="glass-card report-hero">
+            <div>
+              <span class="sim-badge" style="margin-bottom: 0.65rem;">Simulated Demo Interview Report</span>
+              <h2 id="reportHeading" style="font-size: 1.6rem; font-weight: 800;">
+                Mock Interview Summary
+              </h2>
+              <p id="reportMeta" class="text-muted" style="font-size: 0.9rem; margin-top: 0.25rem;"></p>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap;">
+              <div class="overall-score-circle">
+                <span id="reportOverallScore" class="overall-score-num text-gradient">0</span>
+                <span class="text-muted" style="font-size: 0.72rem;">/ 100</span>
+              </div>
+
+              <button id="restartInterviewBtn" type="button" class="btn btn-neon">
+                New Mock Interview
+              </button>
+            </div>
+          </article>
+
+          <div class="report-grid">
+            <!-- Category-Wise Scores -->
+            <article class="glass-card report-panel">
+              <h3 class="panel-title">Category-Wise Scores</h3>
+              <div id="reportCategoryScores" class="eval-metrics-grid" style="grid-template-columns: 1fr;"></div>
+            </article>
+
+            <!-- Strengths & Weaknesses -->
+            <article class="glass-card report-panel">
+              <h3 class="panel-title">Strengths</h3>
+              <ul id="reportStrengths" class="report-list"></ul>
+
+              <h3 class="panel-title" style="margin-top: 0.6rem;">Weaknesses</h3>
+              <ul id="reportWeaknesses" class="report-list"></ul>
+            </article>
+
+            <!-- Suggested Topics to Improve -->
+            <article class="glass-card report-panel">
+              <h3 class="panel-title">Suggested Topics to Improve</h3>
+              <ul id="reportTopics" class="report-list"></ul>
+            </article>
+
+            <!-- Recommended Next Steps -->
+            <article class="glass-card report-panel">
+              <h3 class="panel-title">Recommended Next Steps</h3>
+              <ul id="reportNextSteps" class="report-list"></ul>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="appToast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Separate Modular JavaScript -->
+  <script src="../js/main.js" defer></script>
+  <script src="../data/mock-interview-data.js" defer></script>
+  <script src="../js/modules/mock-interview.js" defer></script>
+</body>
+</html>

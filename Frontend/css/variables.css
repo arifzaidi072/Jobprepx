@@ -1,0 +1,65 @@
+/* ==========================================================================
+   HireReady AI - Design Tokens & Theme Variables
+   Purpose: Centralize colors, neon gradients, typography, spacing, and shadows
+            so the entire platform stays visually consistent and easy to update.
+   ========================================================================== */
+
+:root {
+  /* --- Background Palette (Dark Navy Futuristic) --- */
+  --bg-primary: #030712;       /* Deep dark navy requested for HireReady AI */
+  --bg-secondary: #0b1120;     /* Elevated dark slate-navy surface */
+  --bg-card: rgba(15, 23, 42, 0.62); /* Glassmorphic card surface */
+  --bg-card-hover: rgba(23, 33, 62, 0.82);
+
+  /* --- Brand & Neon Accent Colors (Purple & Blue) --- */
+  --neon-purple: #a855f7;
+  --neon-indigo: #6366f1;
+  --neon-blue: #3b82f6;
+  --neon-cyan: #22d3ee;
+
+  /* --- Signature Neon Gradients --- */
+  --gradient-primary: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
+  --gradient-neon: linear-gradient(135deg, #c084fc 0%, #818cf8 48%, #38bdf8 100%);
+  --gradient-glow:
+    radial-gradient(circle at 12% 18%, rgba(168, 85, 247, 0.18), transparent 42%),
+    radial-gradient(circle at 88% 22%, rgba(59, 130, 246, 0.16), transparent 45%),
+    radial-gradient(circle at 50% 85%, rgba(99, 102, 241, 0.12), transparent 50%);
+
+  /* --- Text Colors --- */
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  /* --- Borders & Neon Glows --- */
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-glass: rgba(255, 255, 255, 0.1);
+  --border-neon: rgba(139, 92, 246, 0.55);
+  --shadow-glass: 0 12px 40px rgba(2, 6, 23, 0.55);
+  --shadow-neon-purple: 0 0 28px rgba(168, 85, 247, 0.28);
+  --shadow-neon-blue: 0 0 28px rgba(59, 130, 246, 0.28);
+
+  /* --- Typography --- */
+  --font-sans: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Fira Code', 'Cascadia Code', Consolas, monospace;
+
+  /* --- Spacing & Sizing --- */
+  --space-xs: 0.25rem;  /* 4px */
+  --space-sm: 0.5rem;   /* 8px */
+  --space-md: 1rem;     /* 16px */
+  --space-lg: 1.5rem;   /* 24px */
+  --space-xl: 2rem;     /* 32px */
+  --space-2xl: 3rem;    /* 48px */
+  --space-3xl: 5rem;    /* 80px */
+
+  --navbar-height: 76px;
+  --container-max: 1220px;
+
+  /* --- Border Radius & Transitions --- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
