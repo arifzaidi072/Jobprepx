@@ -1,0 +1,1 @@
+JobPrepX is a GenAI-powered placement preparation platform that helps students prepare for company-specific interviews through AI mock interviews, aptitude practice, DSA challenges, technical assessments, and intelligent resume analysis.
